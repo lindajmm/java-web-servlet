@@ -1,0 +1,26 @@
+# Compiled files
+*.class
+
+# Package files
+*.war
+*.ear
+
+# Maven
+target/
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Log files
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
