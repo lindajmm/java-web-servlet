@@ -1,21 +1,93 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>com.linda</groupId>
-  <artifactId>java-web-servlet</artifactId>
-  <packaging>war</packaging>
-  <version>1.0-SNAPSHOT</version>
-  <name>java-web-servlet Maven Webapp</name>
-  <url>http://maven.apache.org</url>
-  <dependencies>
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<modelVersion>4.0.0</modelVersion>
+
+<!-- 项目基本信息 -->
+<groupId>com.linda</groupId>
+<artifactId>java-web-servlet</artifactId>
+<version>1.0-SNAPSHOT</version>
+<packaging>war</packaging>  <!-- 重要：Web应用必须打包为war -->
+
+<name>java-web-servlet Maven Webapp</name>
+<url>http://localhost:8080/java-web-servlet</url>
+
+<!-- 属性配置 -->
+<properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+</properties>
+
+<!-- 依赖管理 -->
+<dependencies>
+    <!-- Servlet API - 编译时需要，运行时由Tomcat提供 -->
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>3.8.1</version>
-      <scope>test</scope>
+        <groupId>javax.servlet</groupId>
+        <artifactId>javax.servlet-api</artifactId>
+        <version>4.0.1</version>
+        <scope>provided</scope>  <!-- provided表示部署时由容器提供 -->
     </dependency>
-  </dependencies>
-  <build>
-    <finalName>java-web-servlet</finalName>
-  </build>
+
+    <!-- JSP API - 编译时需要，运行时由Tomcat提供 -->
+    <dependency>
+        <groupId>javax.servlet.jsp</groupId>
+        <artifactId>javax.servlet.jsp-api</artifactId>
+        <version>2.3.3</version>
+        <scope>provided</scope>
+    </dependency>
+
+    <!-- JSTL 标签库 - 用于JSP页面中的动态内容 -->
+    <dependency>
+        <groupId>javax.servlet</groupId>
+        <artifactId>jstl</artifactId>
+        <version>1.2</version>
+    </dependency>
+
+    <!-- MySQL 驱动 -->
+    <dependency>
+        <groupId>mysql</groupId>
+        <artifactId>mysql-connector-java</artifactId>
+        <version>8.0.33</version>
+    </dependency>
+
+    <!-- JUnit 测试框架（可选） -->
+    <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>4.13.2</version>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+
+<!-- 构建配置 -->
+<build>
+    <finalName>java-web-servlet</finalName>  <!-- 生成的war包名称 -->
+    <plugins>
+        <!-- Compiler插件，指定Java版本 -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.8.1</version>
+            <configuration>
+                <source>21</source>
+                <target>21</target>
+                <encoding>UTF-8</encoding>
+            </configuration>
+        </plugin>
+
+        <!-- War插件，打包Web应用 -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-war-plugin</artifactId>
+            <version>3.3.2</version>
+            <configuration>
+                <!-- 指定web.xml位置（如果使用Servlet 3.0+注解方式可以省略） -->
+                <failOnMissingWebXml>false</failOnMissingWebXml>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
 </project>
